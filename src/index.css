@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Mazhar Munir Architectural Palette (Derived from Brand Logo + Editorial Limestone) */
+  --mm-ink: #0e0f12;
+  --mm-ink-deep: #07080a;
+  --mm-ink-raised: #16181e;
+  --mm-paper: #f4f1eb;
+  --mm-sand: #eae5dc;
+  --mm-sand-deep: #dfd8cc;
+  --mm-charcoal: #191b20;
+  --mm-muted: #5a5d66;
+  --mm-crimson: #b1111a;
+  --mm-crimson-soft: #d1343d;
+  --mm-stone: #b8afa3;
+  --mm-stone-light: #d9d1c7;
+  --mm-radius: 14px;
+  --mm-radius-lg: 18px;
+  --mm-maxw: 1680px;
+  --mm-navh: 64px;
+  --mm-topbar-h: 0px;
+  --mm-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--mm-navh) + 28px);
+  background-color: var(--mm-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body.mm-site {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16.5px;
+  line-height: 1.66;
+  letter-spacing: -0.004em;
+  color: var(--mm-charcoal);
+  background-color: var(--mm-paper);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.mm-container {
+  width: 100%;
+  max-width: var(--mm-maxw);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(20px, 4vw, 64px);
+  padding-right: clamp(20px, 4vw, 64px);
+}
+
+.mm-eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mm-heading-hero {
+  font-size: clamp(42px, 6.4vw, 118px);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+}
+
+.mm-heading-section {
+  font-size: clamp(32px, 3.8vw, 62px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.mm-heading-rail {
+  font-size: clamp(36px, 4.4vw, 76px);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.032em;
+}
+
+.mm-italic-em {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+/* Frosted Glass Chrome matching reference website */
+.mm-glass-dark {
+  background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0) 44%
+    ),
+    rgba(14, 15, 18, 0.78);
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+}
+
+.mm-glass-light {
+  background: rgba(244, 241, 235, 0.92);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(25, 27, 32, 0.12);
+  box-shadow: 0 12px 34px rgba(14, 15, 18, 0.08);
+}
+
+.mm-glass-card {
+  background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.01) 50%
+    ),
+    rgba(14, 15, 18, 0.48);
+  backdrop-filter: blur(30px) saturate(175%);
+  -webkit-backdrop-filter: blur(30px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Custom horizontal rail scrollbar hiding */
+.mm-rail-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.mm-rail-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid var(--mm-crimson-soft);
+  outline-offset: 3px;
+}
+
+/* Subtle architectural grid overlay utility */
+.mm-arch-grid {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* 3D Architectural Perspective Stage Utilities */
+.mm-perspective-stage {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.mm-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.mm-card-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.mm-custom-cursor-active,
+  body.mm-custom-cursor-active a,
+  body.mm-custom-cursor-active button,
+  body.mm-custom-cursor-active [role='tab'],
+  body.mm-custom-cursor-active [role='button'] {
+    cursor: none !important;
+  }
+
+  body.mm-custom-cursor-active iframe {
+    cursor: auto !important;
+  }
+}
